@@ -17,6 +17,7 @@ const LANGUAGES = [
   { code: "ja", label: "common:language.ja" },
   { code: "tr", label: "common:language.tr" },
   { code: "pl", label: "common:language.pl" },
+  { code: "pt", label: "common:language.pt" },
   { code: "vi", label: "common:language.vi" },
 ]
 

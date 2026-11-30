@@ -1,0 +1,68 @@
+{
+  "answerNoted": "Obrigado, resposta registrada",
+  "confirm": "Confirmar",
+  "correct": "Boa!",
+  "gamePinLabel": "PIN da partida:",
+  "generatedUsernameNotice": "Você receberá um apelido aleatório ao entrar.",
+  "hud": {
+    "answers": "Respostas",
+    "time": "Tempo"
+  },
+  "media": {
+    "showImage": "Mostrar imagem",
+    "showVideo": "Mostrar vídeo"
+  },
+  "question": {
+    "show": "Mostrar a pergunta"
+  },
+  "joinInstruction": "Entre na partida em",
+  "leaderboard": "Placar",
+  "lock": {
+    "lock": "Bloquear a sala",
+    "unlock": "Desbloquear a sala"
+  },
+  "pinLabel": "Código PIN",
+  "playerConnectionLost": "Conexão perdida",
+  "playerReconnecting": "Aguardando reconexão",
+  "playersJoined": "Jogadores conectados",
+  "questionPrefix": "Pergunta #",
+  "rank_ordinal_other": "{{count}}º lugar",
+  "reconnect": "Reconectar",
+  "reconnectTitle": "Você estava em uma partida",
+  "resultBehind": ", atrás de ",
+  "resultTop": "Você ficou em ",
+  "settings": {
+    "autoAdvance": {
+      "hint": "Avança automaticamente após revelar a resposta e o placar.",
+      "label": "Avanço automático",
+      "leaderboardDelay": "Placar",
+      "responsesDelay": "Resultado"
+    },
+    "generatedUsernames": {
+      "label": "Gerar apelidos",
+      "hint": "Os jogadores escolhem entre nomes gerados em vez de digitar o próprio."
+    },
+    "answersOnly": {
+      "label": "Somente respostas",
+      "hint": "Os jogadores veem apenas os botões de resposta, com um botão para ler a pergunta novamente."
+    },
+    "title": "Configurações da partida"
+  },
+  "startGame": "Iniciar",
+  "summary": {
+    "title": "Enquete concluída",
+    "participants": "Participantes",
+    "questions": "Perguntas"
+  },
+  "usernamePlaceholder": "Digite o seu nome de usuário",
+  "waitingForAnswers": "Aguardando os jogadores responderem",
+  "waitingForPlayers": "Aguardando jogadores",
+  "wrong": "Que pena",
+  "estimation": {
+    "yourAnswer": "Sua resposta",
+    "rangeHint": "Entre {{min}} e {{max}}"
+  },
+  "showQrCode": "Mostrar QR Code",
+  "streak": "Sequência de acertos",
+  "pinDigit": "Dígito {{position}} do PIN"
+}
