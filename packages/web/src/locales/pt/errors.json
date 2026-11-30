@@ -1,0 +1,83 @@
+{
+  "api": {
+    "notFound": "O recurso solicitado não existe",
+    "serverError": "O servidor encontrou um erro, tente novamente"
+  },
+  "auth": {
+    "invalidInviteCode": "Código de convite inválido",
+    "joinTicketInvalid": "Sua solicitação de entrada expirou, digite o PIN novamente",
+    "sessionFailed": "Não foi possível iniciar uma sessão, recarregue a página",
+    "tokenInvalid": "Token de sessão inválido",
+    "tokenMissing": "Token de sessão ausente",
+    "unauthorized": "Você não tem autorização",
+    "usernameTaken": "Este nome de usuário já está em uso",
+    "usernameTooLong": "O nome de usuário não pode ter mais de 24 caracteres",
+    "usernameTooShort": "O nome de usuário não pode ficar vazio"
+  },
+  "game": {
+    "alreadyStarted": "A partida já começou",
+    "expired": "Partida expirada",
+    "invalidAutoAdvanceDelay": "O intervalo deve ser entre 3 e 600 segundos",
+    "kickedByManager": "Você foi removido pelo organizador",
+    "locked": "Partida bloqueada",
+    "managerAlreadyConnected": "O organizador já está conectado",
+    "managerCannotJoin": "Você não pode entrar na sua própria partida",
+    "managerDisconnected": "O organizador se desconectou",
+    "noPlayersConnected": "Nenhum jogador conectado",
+    "notFound": "Partida não encontrada",
+    "playerAlreadyConnected": "O jogador já está conectado"
+  },
+  "invalidRequest": "Solicitação inválida",
+  "manager": {
+    "failedToReadConfig": "Falha ao ler as configurações da partida",
+    "invalidPassword": "Senha inválida",
+    "passwordNotConfigured": "A senha do organizador não está configurada"
+  },
+  "notFound": {
+    "back": "Voltar para o início",
+    "description": "A página que você está procurando não existe.",
+    "title": "Página não encontrada"
+  },
+  "quizz": {
+    "answerEmpty": "Uma resposta não pode ficar vazia",
+    "cooldownTooShort": "O tempo de exibição da pergunta deve ser de pelo menos 3 segundos",
+    "failedToDelete": "Falha ao excluir o quiz",
+    "failedToSave": "O quiz está incompleto; verifique se todas as perguntas possuem um enunciado e pelo menos uma resposta correta",
+    "failedToUpdate": "Falha ao atualizar o quiz",
+    "invalidMediaUrl": "A URL da mídia deve ser uma URL válida",
+    "maxPointsNegative": "A pontuação não pode ser negativa",
+    "noQuestions": "Um quiz deve ter pelo menos uma pergunta",
+    "noSolution": "Escolha pelo menos uma resposta correta",
+    "notFound": "Quiz não encontrado",
+    "penaltyNegative": "A penalidade não pode ser negativa",
+    "questionEmpty": "A pergunta não pode ficar vazia",
+    "subjectEmpty": "O título não pode ficar vazio",
+    "tooFewAnswers": "Uma pergunta deve ter pelo menos 2 respostas",
+    "tooLarge": "O quiz é muito grande",
+    "tooManyAnswers": "Uma pergunta não pode ter mais de 4 respostas",
+    "estimationInvalidRange": "O máximo deve ser maior que o mínimo",
+    "estimationSolutionOutOfRange": "A resposta correta deve estar entre o mínimo e o máximo",
+    "estimationStepInvalid": "O incremento deve ser maior que 0",
+    "estimationMarginNegative": "A margem não pode ser negativa",
+    "estimationInvalidOptions": "As configurações de estimativa estão ausentes ou inválidas",
+    "invalidField": "Valor inválido para \"{{field}}\"",
+    "invalidOptions": "As configurações desta pergunta são inválidas. Altere o modo de resposta para redefini-las",
+    "invalidQuestion": "Esta pergunta contém um valor inválido"
+  },
+  "result": {
+    "notFound": "Resultado não encontrado"
+  },
+  "route": {
+    "back": "Voltar para o início",
+    "description": "Ocorreu um erro inesperado. Tente novamente.",
+    "title": "Algo deu errado"
+  },
+  "media": {
+    "invalidName": "Nome de mídia inválido",
+    "invalidType": "Arquivo não suportado; envie uma imagem, áudio vídeo",
+    "missingFile": "Nenhum arquivo foi enviado",
+    "notFound": "Mídia não encontrada",
+    "tooLarge": "O arquivo é grande demais",
+    "uploadFailed": "Falha ao enviar o arquivo"
+  }
+}
