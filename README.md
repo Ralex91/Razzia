@@ -5,11 +5,14 @@
     <img alt="Visitor Badge" src="https://api.visitorbadge.io/api/visitors?path=https://github.com/Ralex91/Razzia/edit/main/README.md&countColor=%23FF9900">
     <img src="https://img.shields.io/docker/pulls/ralex91/razzia?style=for-the-badge&color=FF9900" alt="Docker Pulls">
   </div>
+  <p align="center">
+    <a href="https://razzia.app"><b>https://razzia.app</b></a> · <a href="https://razzia.app/docs/">Documentation</a>
+  </p>
 </p>
 
 ## 🧩 What is this project?
 
-Razzia is a straightforward and open-source quiz platform, allowing users to host it on their own server for smaller events.
+**Razzia** is a free, open-source and self-hosted multiplayer quiz platform, simple to run on your own server for smaller events.
 
 > **Disclaimer**: Razzia is an independent, open-source software project. It is not affiliated with, endorsed by, or sponsored by any third-party quiz platform or service. Any resemblance to other quiz platforms is purely incidental.
 
