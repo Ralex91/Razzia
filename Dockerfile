@@ -19,7 +19,7 @@ COPY . .
 RUN pnpm build
 
 # ---- RUNNER ----
-FROM cgr.dev/chainguard/wolfi-base@sha256:28c39be5a5e1e9b85081c10740e8495f6518a865b23bc6a486637c4b21e74b43 AS runner
+FROM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS runner
 
 RUN apk upgrade --no-cache && apk add --no-cache nginx-mainline nodejs-26 s6 su-exec \
     && mkdir -p /run/nginx /var/lib/nginx/tmp /var/log/nginx
