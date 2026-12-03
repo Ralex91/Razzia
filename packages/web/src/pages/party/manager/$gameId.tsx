@@ -31,9 +31,9 @@ const ManagerGamePage = () => {
   useSocketConnection()
   useAnswersMusic(status)
 
-  useEvent(EVENTS.GAME.STATUS, ({ name, data }) => {
+  useEvent(EVENTS.GAME.STATUS, ({ name, data, background }) => {
     if (name in GAME_STATE_COMPONENTS_MANAGER) {
-      updateManager({ status: createStatus(name, data) })
+      updateManager({ background, status: createStatus(name, data) })
     }
   })
 
@@ -59,6 +59,7 @@ const ManagerGamePage = () => {
         inviteCode,
         settings,
         locked,
+        background: reconnectStatus.background,
         status: createStatus(reconnectStatus.name, reconnectStatus.data),
         players,
       })

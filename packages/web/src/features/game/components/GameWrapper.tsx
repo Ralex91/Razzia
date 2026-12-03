@@ -41,8 +41,14 @@ const GameWrapper = ({
   manager,
 }: Props) => {
   const { isConnected } = useSocket()
-  const { player, gameMode } = usePlayerStore()
-  const { players, inviteCode, locked, status } = useManagerStore()
+  const { player, gameMode, background: playerBackground } = usePlayerStore()
+  const {
+    players,
+    inviteCode,
+    locked,
+    status,
+    background: managerBackground,
+  } = useManagerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
   const { t } = useTranslation()
@@ -90,7 +96,9 @@ const GameWrapper = ({
 
   return (
     <section className="relative flex min-h-dvh">
-      <GameBackground />
+      <GameBackground
+        background={manager ? managerBackground : playerBackground}
+      />
 
       <div className="z-10 flex w-full flex-1 flex-col justify-between">
         {!isConnected && !statusName ? (

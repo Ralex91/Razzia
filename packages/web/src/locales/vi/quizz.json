@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "Thêm câu trả lời...",
   "addQuestion": "Thêm câu hỏi",
   "answersCountSuffix": " câu trả lời",
+  "backgroundUrl": "Ảnh nền câu đố",
+  "backgroundUrlHint": "Để trống để dùng ảnh nền chủ đề, sau đó là ảnh nền mặc định.",
+  "backgroundUrlPlaceholder": "Nhập URL ảnh hoặc đường dẫn /media/...",
+  "backgroundImageOnly": "Vui lòng chọn tệp hình ảnh làm ảnh nền câu đố.",
   "deleteQuestion": "Xóa câu hỏi",
   "gameMode": {
     "quiz": "Đố vui",
