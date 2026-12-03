@@ -62,6 +62,21 @@ Body `{ "password": string }`. Upgrades the caller's session to `manager`, keepi
 
 There is **no rate limit**, matching the previous socket behaviour.
 
+### `POST /api/auth/manager/ticket`
+
+Body `{ "password": string }`. For integrations that already know the manager password: returns `{ "ticket": string, "expiresAt": number }`, a single-use login ticket valid for 5 minutes. Call it from a server, never from the browser.
+
+- `403 errors:manager.invalidPassword` — wrong password
+- `403 errors:manager.passwordNotConfigured` — `MANAGER_PASSWORD` is not set
+
+Opening `/manager?ticket=…` in a browser signs the manager in without the password: the page removes the ticket from the address and redeems it with `POST /api/auth/manager/redeem`.
+
+### `POST /api/auth/manager/redeem`
+
+Body `{ "ticket": string }`. Trades a ticket for a `manager` session, once (same response shape as `/api/auth/manager`). A ticket is not a session token, and a session token is not a ticket.
+
+- `403 errors:manager.invalidTicket` — unknown, expired or already used ticket
+
 ### `POST /api/auth/logout`
 
 Bearer required. Mints a fresh `player` token for the same `clientId` and returns it.

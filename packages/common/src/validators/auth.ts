@@ -34,6 +34,20 @@ export const managerLoginValidator = z.object({
   password: z.string().min(1, "errors:manager.invalidPassword"),
 })
 
+// One-time login ticket for the manager
+export const MANAGER_TICKET_TYPE = "manager-ticket"
+
+export const managerTicketClaimsValidator = z.object({
+  typ: z.literal(MANAGER_TICKET_TYPE),
+  jti: z.string().min(1),
+  iat: z.number(),
+  exp: z.number(),
+})
+
+export const managerRedeemValidator = z.object({
+  ticket: z.string().min(1, "errors:manager.invalidTicket"),
+})
+
 export const sessionRequestValidator = z.object({
   token: z.string().optional(),
 })
