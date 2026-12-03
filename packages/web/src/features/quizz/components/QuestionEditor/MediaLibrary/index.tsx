@@ -3,9 +3,11 @@ import clsx from "clsx"
 import { X } from "lucide-react"
 import { Dialog } from "radix-ui"
 import { type DragEvent, useState } from "react"
+import { useFormContext } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import type { UploadedMedia } from "@razzia/common/types/game"
+import { MEDIA_TYPES } from "@razzia/common/constants"
 import Loader from "@razzia/web/components/Loader"
 import MediaCard from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary/MediaCard"
 import MediaDropOverlay from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary/MediaDropOverlay"
@@ -15,8 +17,16 @@ import MediaLibraryToolbar, {
   type MediaView,
 } from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryToolbar"
 import MediaRow from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary/MediaRow"
-import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
-import { useUploadMedia } from "@razzia/web/features/quizz/hooks/useUploadMedia"
+import {
+  useQuizzEditor,
+  type QuizzFormValues,
+} from "@razzia/web/features/quizz/contexts/quizz-editor-context"
+import {
+  IMAGE_UPLOAD_ACCEPT,
+  UPLOAD_ACCEPT,
+  isImageFile,
+  useUploadMedia,
+} from "@razzia/web/features/quizz/hooks/useUploadMedia"
 import {
   deleteMedia,
   mediaKeys,
@@ -27,12 +37,20 @@ import { ApiError } from "@razzia/web/lib/api"
 interface Props {
   open: boolean
   onOpenChange: (_open: boolean) => void
+  fixedFilter?: MediaFilter
+  onSelectMedia?: (_media: UploadedMedia) => void
 }
 
 const hasFiles = (e: DragEvent) => e.dataTransfer.types.includes("Files")
 
-const MediaLibrary = ({ open, onOpenChange }: Props) => {
+const MediaLibrary = ({
+  open,
+  onOpenChange,
+  fixedFilter,
+  onSelectMedia,
+}: Props) => {
   const { questions, updateQuestion, currentIndex } = useQuizzEditor()
+  const { getValues, setValue } = useFormContext<QuizzFormValues>()
   const { data, isPending } = useQuery({ ...mediaListQuery(), enabled: open })
   const { upload, pendingCount } = useUploadMedia()
   const [search, setSearch] = useState("")
@@ -50,6 +68,11 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
           updateQuestion(index, { media: undefined })
         }
       })
+
+      if (getValues("background") === item.url) {
+        setValue("background", "", { shouldDirty: true })
+      }
+
       queryClient.invalidateQueries({ queryKey: mediaKeys.all })
     },
     onError: (error) =>
@@ -60,14 +83,42 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
 
   const media = data?.media ?? []
   const query = search.trim().toLowerCase()
+  const activeFilter = fixedFilter ?? filter
   const visibleMedia = media.filter(
     (item) =>
-      (filter === "all" || item.type === filter) &&
+      (activeFilter === "all" || item.type === activeFilter) &&
       item.name.toLowerCase().includes(query),
   )
+  const uploadAccept =
+    fixedFilter === MEDIA_TYPES.IMAGE ? IMAGE_UPLOAD_ACCEPT : UPLOAD_ACCEPT
+
+  const handleUpload = (files: Iterable<File>) => {
+    const selectedFiles = Array.from(files)
+
+    if (fixedFilter !== MEDIA_TYPES.IMAGE) {
+      upload(selectedFiles)
+
+      return
+    }
+
+    const imageFiles = selectedFiles.filter(isImageFile)
+
+    if (imageFiles.length !== selectedFiles.length) {
+      toast.error(t("quizz:backgroundImageOnly"))
+    }
+
+    upload(imageFiles)
+  }
 
   const handleSelect = (item: UploadedMedia) => () => {
-    updateQuestion(currentIndex, { media: { type: item.type, url: item.url } })
+    if (onSelectMedia) {
+      onSelectMedia(item)
+    } else {
+      updateQuestion(currentIndex, {
+        media: { type: item.type, url: item.url },
+      })
+    }
+
     onOpenChange(false)
   }
 
@@ -93,7 +144,7 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
   const handleDrop = (e: DragEvent) => {
     e.preventDefault()
     setIsDragging(false)
-    upload(Array.from(e.dataTransfer.files))
+    handleUpload(e.dataTransfer.files)
   }
 
   const isEmpty = !isPending && media.length === 0 && pendingCount === 0
@@ -130,9 +181,11 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
             onSearchChange={setSearch}
             filter={filter}
             onFilterChange={setFilter}
+            showFilter={!fixedFilter}
             view={view}
             onViewChange={setView}
-            onUpload={upload}
+            onUpload={handleUpload}
+            uploadAccept={uploadAccept}
           />
 
           <div className="relative min-h-0 flex-1">

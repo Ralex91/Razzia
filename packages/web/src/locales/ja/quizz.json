@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "回答を追加...",
   "addQuestion": "質問を追加",
   "answersCountSuffix": "件の回答",
+  "backgroundUrl": "クイズの背景画像",
+  "backgroundUrlHint": "空欄の場合、テーマの背景を使用し、次に既定の背景を使用します。",
+  "backgroundUrlPlaceholder": "画像URLまたは/media/パスを入力...",
+  "backgroundImageOnly": "クイズの背景には画像ファイルを選択してください。",
   "deleteQuestion": "質問を削除",
   "gameMode": {
     "quiz": "クイズ",

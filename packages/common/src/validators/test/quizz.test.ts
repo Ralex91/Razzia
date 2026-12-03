@@ -64,6 +64,22 @@ describe("quizzValidator", () => {
     expect(issues(data)).toEqual([])
   })
 
+  it("supports an optional background URL and trims empty values", () => {
+    const data = quizz([choiceQuestion()])
+    const withBackground = {
+      ...data,
+      background: "  /media/custom-background.png  ",
+    }
+
+    expect(quizzValidator.parse(withBackground).background).toBe(
+      "/media/custom-background.png",
+    )
+    expect(quizzValidator.parse(data).background).toBeUndefined()
+    expect(quizzValidator.parse({ ...data, background: " " }).background).toBe(
+      undefined,
+    )
+  })
+
   it("requires at least one question", () => {
     expect(issues(quizz([]))).toContain("errors:quizz.noQuestions")
   })

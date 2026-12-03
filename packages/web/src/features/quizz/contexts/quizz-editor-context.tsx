@@ -27,12 +27,14 @@ import {
 export interface QuizzFormValues {
   gameMode: QuizzMode
   subject: string
+  background?: string
   questions: Question[]
 }
 
 interface QuizzEditorContextType {
   quizzId: string | null
   gameMode: QuizzMode
+  background: string
   questions: Question[]
   questionIds: string[]
   currentIndex: number
@@ -76,6 +78,7 @@ export const QuizzEditorProvider = ({
     defaultValues: {
       gameMode: initialData?.gameMode ?? QUIZZ_MODES.QUIZ,
       subject: initialData?.subject ?? "Untitled Quizz",
+      background: initialData?.background ?? "",
       questions: initialData ? initialData.questions : [defaultQuestion()],
     },
   })
@@ -90,6 +93,7 @@ export const QuizzEditorProvider = ({
 
   const questions = useWatch({ control, name: "questions" })
   const gameMode = useWatch({ control, name: "gameMode" })
+  const background = useWatch({ control, name: "background" }) ?? ""
   const safeIndex = clampIndex(currentIndex, questions.length)
   const currentQuestion = questions[safeIndex]
   const questionIds = fields.map((field) => field.id)
@@ -140,6 +144,7 @@ export const QuizzEditorProvider = ({
         value={{
           quizzId: initialData?.id ?? null,
           gameMode,
+          background,
           questions,
           questionIds,
           currentIndex,

@@ -6,13 +6,36 @@ import {
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import type { UploadedMedia } from "@razzia/common/types/game"
-import { ACCEPTED_MEDIA_TYPES, MAX_MEDIA_SIZE } from "@razzia/common/constants"
+import {
+  ACCEPTED_MEDIA_TYPES,
+  MAX_MEDIA_SIZE,
+  MEDIA_TYPES,
+} from "@razzia/common/constants"
 import { mediaKeys, uploadMedia } from "@razzia/web/features/quizz/queries"
 import { ApiError } from "@razzia/web/lib/api"
 
 export const UPLOAD_ACCEPT = Object.entries(ACCEPTED_MEDIA_TYPES)
   .flatMap(([mime, { ext }]) => [mime, ext])
   .join(",")
+
+const IMAGE_TYPES = Object.entries(ACCEPTED_MEDIA_TYPES).filter(
+  ([, { type }]) => type === MEDIA_TYPES.IMAGE,
+)
+
+export const IMAGE_UPLOAD_ACCEPT = IMAGE_TYPES.flatMap(([mime, { ext }]) => [
+  mime,
+  ext,
+]).join(",")
+
+export const isImageFile = (file: File): boolean => {
+  if (file.type) {
+    return IMAGE_TYPES.some(([mime]) => mime === file.type)
+  }
+
+  return IMAGE_TYPES.some(([, { ext }]) =>
+    file.name.toLowerCase().endsWith(ext),
+  )
+}
 
 const uploadKey = [...mediaKeys.all, "upload"] as const
 

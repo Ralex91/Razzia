@@ -44,18 +44,21 @@ class Game {
   private readonly round: RoundManager
   private readonly cooldown: CooldownTimer
   private managerGraceTimer: NodeJS.Timeout | null = null
+  private readonly background?: string
 
   private lastBroadcastStatus: {
     name: Status
     data: StatusDataMap[Status]
+    background?: string
   } | null = null
   private managerStatus: {
     name: Status
     data: StatusDataMap[Status]
+    background?: string
   } | null = null
   private playerStatus = new Map<
     string,
-    { name: Status; data: StatusDataMap[Status] }
+    { name: Status; data: StatusDataMap[Status]; background?: string }
   >()
 
   constructor(io: Server, managerClientId: string, quizz: Quizz) {
@@ -63,6 +66,7 @@ class Game {
     this.gameId = uuid()
     this.inviteCode = createInviteCode()
     this.gameMode = quizz.gameMode
+    this.background = quizz.background
     this._manager = {
       id: "",
       clientId: managerClientId,
@@ -75,6 +79,7 @@ class Game {
       io,
       gameId: this.gameId,
       gameMode: quizz.gameMode,
+      background: quizz.background,
       getManagerId: () => this._manager.id,
       isStarted: () => this.started,
     })
@@ -139,7 +144,11 @@ class Game {
   // ── Status broadcasting ──────────────────────────────────────────────────
 
   private broadcastStatus<T extends Status>(status: T, data: StatusDataMap[T]) {
-    const statusData = { name: status, data }
+    const statusData = {
+      name: status,
+      data,
+      ...(this.background ? { background: this.background } : {}),
+    }
     this.lastBroadcastStatus = statusData
     this.io.to(this.gameId).emit(EVENTS.GAME.STATUS, statusData)
   }
@@ -149,7 +158,11 @@ class Game {
     status: T,
     data: StatusDataMap[T],
   ) {
-    const statusData = { name: status, data }
+    const statusData = {
+      name: status,
+      data,
+      ...(this.background ? { background: this.background } : {}),
+    }
 
     if (this._manager.id === target) {
       this.managerStatus = statusData
@@ -259,6 +272,7 @@ class Game {
           text: "game:waitingForPlayers",
           inviteCode: this.inviteCode,
         },
+        ...(this.background ? { background: this.background } : {}),
       }
     })()
 
@@ -302,6 +316,7 @@ class Game {
       this.lastBroadcastStatus ?? {
         name: STATUS.WAIT,
         data: { text: "game:waitingForPlayers" },
+        ...(this.background ? { background: this.background } : {}),
       }
 
     const oldStatus = this.playerStatus.get(oldSocketId)
