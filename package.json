@@ -30,7 +30,7 @@
     "@stylistic/eslint-plugin": "latest",
     "@vitest/coverage-v8": "^5.1.2",
     "dotenv-cli": "^11.1.0",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "latest",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "catalog:",

@@ -1,5 +1,5 @@
 # ---- BASE ----
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS base
 RUN npm install -g pnpm
 
 # ---- BUILDER ----
@@ -19,7 +19,7 @@ COPY . .
 RUN pnpm build
 
 # ---- RUNNER ----
-FROM cgr.dev/chainguard/wolfi-base@sha256:28c39be5a5e1e9b85081c10740e8495f6518a865b23bc6a486637c4b21e74b43 AS runner
+FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runner
 
 RUN sed -i "s/=.*//" /etc/apk/world \
     && apk upgrade --no-cache && apk add --no-cache nginx-mainline nodejs-26 s6 su-exec \
