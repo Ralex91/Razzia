@@ -2,7 +2,7 @@ packages:
   - "packages/*"
 
 catalog:
-  "@types/node": "^26.6.6"
+  "@types/node": "^26.6.11"
   hono: "^5.0.0"
   http-status-codes: "^2.3.0"
   i18next: "^27.2.11"
