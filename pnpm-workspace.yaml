@@ -25,4 +25,7 @@ updateConfig:
     - "@types/node"
 
 minimumReleaseAge: 4320
+# shortcut: pulled early for GHSA-37g9-w4hg-h9qr, remove after 2026-12-14
+minimumReleaseAgeExclude:
+  - engine.io-client@6.6.9
 blockExoticSubdeps: true
