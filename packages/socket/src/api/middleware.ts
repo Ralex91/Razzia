@@ -1,6 +1,6 @@
 import type { Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
-import { createMiddleware } from "hono/factory"
+import { defineMiddleware } from "hono/handler"
 import { StatusCodes } from "http-status-codes"
 import type { SessionClaims } from "@razzia/common/types/auth"
 import { SESSION_ROLES } from "@razzia/common/constants"
@@ -48,7 +48,7 @@ export const readClaims = async (
   }
 }
 
-export const requireSession = createMiddleware<ApiEnv>(async (c, next) => {
+export const requireSession = defineMiddleware<ApiEnv>(async (c, next) => {
   const claims = await readClaims(c)
 
   if (!claims) {
@@ -60,7 +60,7 @@ export const requireSession = createMiddleware<ApiEnv>(async (c, next) => {
   await next()
 })
 
-export const requireManager = createMiddleware<ApiEnv>(async (c, next) => {
+export const requireManager = defineMiddleware<ApiEnv>(async (c, next) => {
   const claims = await readClaims(c)
 
   if (!claims || claims.role !== SESSION_ROLES.MANAGER) {
