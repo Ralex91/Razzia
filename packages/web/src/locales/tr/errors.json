@@ -31,6 +31,7 @@
   "manager": {
     "failedToReadConfig": "Oyun yapılandırması okunamadı",
     "invalidPassword": "Geçersiz şifre",
+    "invalidTicket": "Invalid, expired or already used login link",
     "passwordNotConfigured": "Yönetici şifresi ayarlanmamış"
   },
   "notFound": {

@@ -31,6 +31,7 @@
   "manager": {
     "failedToReadConfig": "Error al leer la configuración del juego",
     "invalidPassword": "Contraseña incorrecta",
+    "invalidTicket": "Invalid, expired or already used login link",
     "passwordNotConfigured": "La contraseña del administrador no está configurada"
   },
   "notFound": {
