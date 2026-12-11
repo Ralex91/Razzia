@@ -81,6 +81,7 @@ export interface Question {
 export interface Quizz {
   gameMode: QuizzMode
   subject: string
+  background?: string
   questions: Question[]
 }
 

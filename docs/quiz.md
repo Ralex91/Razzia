@@ -15,6 +15,7 @@ Example quiz configuration (`config/quizz/example.json`):
 {
   "gameMode": "quiz",
   "subject": "Example Quiz",
+  "background": "https://example.com/quiz-background.jpg",
   "questions": [
     {
       "question": "What is the correct answer?",
@@ -49,6 +50,7 @@ Quiz Options:
 
 - `gameMode`: `"quiz"` (default) or `"survey"`, see [Survey mode](#survey-mode)
 - `subject`: Title/topic of the quiz
+- `background`: Optional background image URL or `/media/...` path for this quiz. If omitted, the theme background is used, then the built-in default.
 - `questions`: Array of question objects containing:
   - `type`: `"single"` (exactly one answer), `"multi"` (one or more) or `"estimation"` (a number, see [Estimation questions](#estimation-questions)). Defaults to `"single"` when omitted
   - `question`: The question text

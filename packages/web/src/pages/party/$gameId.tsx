@@ -58,11 +58,12 @@ const PlayerGamePage = () => {
 
   useEvent(
     EVENTS.GAME.SUCCESS_JOIN,
-    ({ gameId: joinedGameId, username, gameMode }) => {
+    ({ gameId: joinedGameId, username, gameMode, background }) => {
       updatePlayer({
         gameId: joinedGameId,
         gameMode,
         joinTicket: null,
+        background,
         player: { username, points: 0 },
         status: createStatus(STATUS.WAIT, { text: "game:waitingForPlayers" }),
       })
@@ -81,6 +82,7 @@ const PlayerGamePage = () => {
       updatePlayer({
         gameId: reconnectGameId,
         gameMode,
+        background: reconnectStatus.background,
         status: createStatus(reconnectStatus.name, reconnectStatus.data),
         player,
       })
@@ -88,9 +90,9 @@ const PlayerGamePage = () => {
     },
   )
 
-  useEvent(EVENTS.GAME.STATUS, ({ name, data }) => {
+  useEvent(EVENTS.GAME.STATUS, ({ name, data, background }) => {
     if (name in GAME_STATE_COMPONENTS) {
-      updatePlayer({ status: createStatus(name, data) })
+      updatePlayer({ background, status: createStatus(name, data) })
     }
   })
 
