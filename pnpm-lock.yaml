@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     hono:
-      specifier: ^4.13.24
-      version: 4.13.24
+      specifier: ^5.0.0
+      version: 5.0.0
     http-status-codes:
       specifier: ^2.3.0
       version: 2.3.0
@@ -95,10 +95,10 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.24)
+        version: 2.1.11(hono@5.0.0)
       '@hono/zod-validator':
         specifier: ^0.9.1
-        version: 0.9.1(hono@4.13.24)(zod@4.6.7)
+        version: 0.9.1(hono@5.0.0)(zod@4.6.7)
       '@razzia/common':
         specifier: workspace:*
         version: link:../common
@@ -110,7 +110,7 @@ importers:
         version: 22.3.0
       hono:
         specifier: 'catalog:'
-        version: 4.13.24
+        version: 5.0.0
       http-status-codes:
         specifier: 'catalog:'
         version: 2.3.0
@@ -183,7 +183,7 @@ importers:
         version: 2.1.1
       hono:
         specifier: 'catalog:'
-        version: 4.13.24
+        version: 5.0.0
       http-status-codes:
         specifier: 'catalog:'
         version: 2.3.0
@@ -2490,9 +2490,9 @@ packages:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
 
-  hono@4.13.24:
-    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.0:
+    resolution: {integrity: sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw==}
+    engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -3592,13 +3592,13 @@ snapshots:
 
   '@fontsource-variable/rubik@5.3.1': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.24)':
+  '@hono/node-server@2.1.11(hono@5.0.0)':
     dependencies:
-      hono: 4.13.24
+      hono: 5.0.0
 
-  '@hono/zod-validator@0.9.1(hono@4.13.24)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.0)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.24
+      hono: 5.0.0
       zod: 4.6.7
 
   '@hookform/resolvers@7.0.12(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
@@ -5238,7 +5238,7 @@ snapshots:
     dependencies:
       hookified: 1.15.1
 
-  hono@4.13.24: {}
+  hono@5.0.0: {}
 
   hookified@1.15.1: {}
 

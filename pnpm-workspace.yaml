@@ -3,7 +3,7 @@ packages:
 
 catalog:
   "@types/node": "^26.6.6"
-  hono: "^4.13.24"
+  hono: "^5.0.0"
   http-status-codes: "^2.3.0"
   i18next: "^27.2.11"
   socket.io: "^4.8.4"
