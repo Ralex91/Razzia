@@ -1,0 +1,105 @@
+{
+  "addAnswerPlaceholder": "Adicionar uma resposta...",
+  "addQuestion": "Adicionar pergunta",
+  "answersCountSuffix": " respostas",
+  "deleteQuestion": "Excluir pergunta",
+  "gameMode": {
+    "quiz": "Quiz",
+    "survey": "Enquete"
+  },
+  "noQuestionYet": "Nenhuma pergunta ainda",
+  "question": {
+    "addMediaHint": "Adicione uma imagem, vídeo ou áudio à sua pergunta",
+    "config": {
+      "answerTime": "Tempo de resposta",
+      "answerTimeHint": "Tempo que os jogadores têm para responder",
+      "noTimeLimit": "Sem limite de tempo",
+      "noTimeLimitHint": "Os pontos são atribuídos conforme a ordem de resposta. Não há limite de tempo para responder.",
+      "questionDisplay": "Exibição da pergunta",
+      "questionDisplayHint": "Tempo antes de as respostas aparecerem",
+      "timings": "Tempos",
+      "answerMode": "Modo de resposta",
+      "category": "Categoria",
+      "categoryPlaceholder": "ex.: Geografia",
+      "categoryHint": "Perguntas consecutivas com a mesma categoria formam uma rodada. O placar só é exibido quando a categoria muda.",
+      "scoring": "Pontuação",
+      "maxPoints": "Pontos máximos",
+      "maxPointsHint": "Pontuação máxima atribuída por uma resposta correta",
+      "penalty": "Penalidade",
+      "penaltyHint": "Pontos descontados por uma resposta incorreta (o total não pode ficar abaixo de 0)",
+      "scoringMode": "Modo de pontuação",
+      "scoringMode.strict": "Rigoroso",
+      "scoringMode.balanced": "Equilibrado",
+      "scoringMode.lenient": "Flexível",
+      "scoringModeHint.strict": "Pontuação total somente se todas as respostas corretas forem marcadas e nenhuma incorreta",
+      "scoringModeHint.balanced": "Pontuação parcial: marcações corretas menos as incorretas",
+      "scoringModeHint.lenient": "Pontos por resposta correta, sem penalidade para incorretas",
+      "estimation": {
+        "title": "Estimativa",
+        "inputMode": "Tipo de entrada",
+        "inputModes": {
+          "slider": "Controle deslizante",
+          "input": "Digitação livre"
+        },
+        "inputModeHint": {
+          "slider": "Os jogadores escolhem um valor usando um controle deslizante dentro dos limites",
+          "input": "Os jogadores digitam um número dentro dos limites"
+        },
+        "min": "Mínimo",
+        "max": "Máximo",
+        "step": "Incremento",
+        "stepHint": "Precisão do controle deslizante e da resposta esperada",
+        "margin": "Margem",
+        "marginHint": "Respostas dentro desta distância da resposta correta pontuam de 100% (exata) até 50%. Respostas fora da margem não pontuam."
+      }
+    },
+    "deleteQuestion": "Excluir pergunta",
+    "deleteQuestionConfirm": "Tem certeza de que deseja excluir esta pergunta?",
+    "media": {
+      "audio": "Áudio",
+      "image": "Imagem",
+      "video": "Vídeo"
+    },
+    "mediaUrlPlaceholder": "Digite a URL...",
+    "placeholder": "Comece a digitar sua pergunta...",
+    "note": "Explicação",
+    "notePlaceholder": "Adicione uma explicação exibida quando a resposta for revelada",
+    "estimation": {
+      "correctAnswer": "Resposta correta"
+    }
+  },
+  "questionHasErrors": "Esta pergunta contém erros",
+  "questionType": {
+    "single": "Escolha única",
+    "multi": "Múltipla escolha",
+    "estimation": "Estimativa"
+  },
+  "quizzSaved": "Quiz salvo com sucesso",
+  "quizzUpdated": "Quiz atualizado com sucesso",
+  "titleQuizzPlaceholder": "Título do quiz...",
+  "media": {
+    "delete": "Excluir mídia",
+    "deleteConfirm": "Excluir \"{{name}}\"? Ela será removida deste quiz, e outros quizzes que a utilizam não poderão mais exibi-la.",
+    "library": "Biblioteca de mídia",
+    "libraryEmpty": "Sua biblioteca está vazia",
+    "upload": "Enviar",
+    "uploadHint": "Imagens, áudio ou vídeo, até {{size}} MB",
+    "search": "Pesquisar mídia...",
+    "filter": {
+      "all": "Tudo"
+    },
+    "use": "Usar",
+    "dropHint": "Solte seus arquivos de imagem, áudio e vídeo aqui ou use o botão Enviar",
+    "dropHere": "Solte para enviar",
+    "noResults": "Nenhuma mídia corresponde à sua pesquisa",
+    "fromUrl": "Adicionar por URL",
+    "view": {
+      "grid": "Visualização em grade",
+      "list": "Visualização em lista"
+    },
+    "filterByType": "Filtrar por tipo"
+  },
+  "addAnswer": "Adicionar resposta",
+  "removeAnswer": "Remover resposta",
+  "markCorrect": "Marcar {{label}} como correta"
+}
