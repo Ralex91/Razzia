@@ -9,12 +9,27 @@ interface Props {
 
 const QuestionMedia = ({ media, alt = "", autoPlay = true }: Props) => {
   if (media?.type === MEDIA_TYPES.IMAGE) {
-    return (
+    const image = (
       <img
         alt={alt}
         src={media.url}
         className="max-h-60 w-auto rounded-md sm:max-h-100"
       />
+    )
+
+    if (!media.credit) {
+      return image
+    }
+
+    // Third-party pictures (e.g. Wikimedia Commons) must show their author
+    // and license.
+    return (
+      <figure className="flex flex-col items-center">
+        {image}
+        <figcaption className="mt-1 max-w-md truncate rounded bg-black/30 px-1.5 text-[10px] text-white/80">
+          {media.credit}
+        </figcaption>
+      </figure>
     )
   }
 

@@ -79,5 +79,27 @@
     "notFound": "Nie znaleziono pliku multimedialnego",
     "tooLarge": "Plik jest za duży",
     "uploadFailed": "Nie udało się przesłać pliku"
+  },
+  "ai": {
+    "disabled": "Generowanie AI nie jest skonfigurowane na serwerze",
+    "busy": "Generowanie już trwa, poczekaj",
+    "requestFailed": "Dostawca AI zwrócił błąd, spróbuj ponownie",
+    "invalidResponse": "AI zwróciło nieczytelną odpowiedź, spróbuj ponownie",
+    "refused": "AI odrzuciło tę prośbę, spróbuj innego tematu",
+    "timeout": "AI odpowiadało zbyt długo, spróbuj z mniejszą liczbą pytań",
+    "truncated": "Odpowiedź AI została ucięta, spróbuj z mniejszą liczbą pytań",
+    "authFailed": "Dostawca AI odrzucił klucz API",
+    "rateLimited": "Dostawca AI ogranicza liczbę zapytań, spróbuj później",
+    "emptyResult": "AI nie zwróciło żadnego użytecznego pytania, spróbuj ponownie",
+    "tooManyQuestions": "Zbyt wiele pytań dla tego serwera",
+    "invalidQuestionCount": "Liczba pytań musi wynosić od 1 do 50",
+    "noQuestionType": "Wybierz co najmniej jeden typ pytania",
+    "invalidTime": "Czas musi wynosić od 5 do 120 sekund",
+    "instructionsTooLong": "Instrukcje nie mogą przekraczać 2000 znaków",
+    "topicEmpty": "Temat nie może być pusty",
+    "topicTooLong": "Temat nie może przekraczać 200 znaków",
+    "languageEmpty": "Język nie może być pusty",
+    "noSelection": "Wybierz co najmniej jedno pytanie",
+    "promptEmpty": "Opisz, co AI ma zmienić"
   }
 }

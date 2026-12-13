@@ -103,7 +103,11 @@ const subjectCollator = new Intl.Collator(undefined, {
 
 export const getQuizzMeta = () =>
   getQuizz()
-    .map(({ id, subject }) => ({ id, subject }))
+    .map(({ id, subject, questions }) => ({
+      id,
+      subject,
+      aiGenerated: questions.some((question) => question.aiGenerated === true),
+    }))
     .sort((a, b) => subjectCollator.compare(a.subject, b.subject))
 
 export const getQuizzById = (id: string): QuizzWithId => {

@@ -79,5 +79,27 @@
     "notFound": "Medium nicht gefunden",
     "tooLarge": "Die Datei ist zu groß",
     "uploadFailed": "Hochladen der Datei fehlgeschlagen"
+  },
+  "ai": {
+    "disabled": "KI-Erstellung ist auf dem Server nicht konfiguriert",
+    "busy": "Es läuft bereits eine Erstellung, bitte warten",
+    "requestFailed": "Der KI-Anbieter hat einen Fehler gemeldet, bitte erneut versuchen",
+    "invalidResponse": "Die KI hat eine unlesbare Antwort geliefert, bitte erneut versuchen",
+    "refused": "Die KI hat diese Anfrage abgelehnt, versuche ein anderes Thema",
+    "timeout": "Die KI hat zu lange gebraucht, versuche weniger Fragen",
+    "truncated": "Die Antwort der KI wurde abgeschnitten, versuche weniger Fragen",
+    "authFailed": "Der KI-Anbieter hat den API-Schlüssel abgelehnt",
+    "rateLimited": "Der KI-Anbieter begrenzt die Anfragen, versuche es später erneut",
+    "emptyResult": "Die KI hat keine brauchbare Frage geliefert, bitte erneut versuchen",
+    "tooManyQuestions": "Zu viele Fragen für diesen Server angefordert",
+    "invalidQuestionCount": "Die Anzahl der Fragen muss zwischen 1 und 50 liegen",
+    "noQuestionType": "Wähle mindestens einen Fragetyp",
+    "invalidTime": "Die Zeit muss zwischen 5 und 120 Sekunden liegen",
+    "instructionsTooLong": "Anweisungen dürfen 2000 Zeichen nicht überschreiten",
+    "topicEmpty": "Das Thema darf nicht leer sein",
+    "topicTooLong": "Das Thema darf 200 Zeichen nicht überschreiten",
+    "languageEmpty": "Die Sprache darf nicht leer sein",
+    "noSelection": "Wähle mindestens eine Frage aus",
+    "promptEmpty": "Beschreibe, was die KI ändern soll"
   }
 }

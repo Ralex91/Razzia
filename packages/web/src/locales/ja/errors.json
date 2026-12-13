@@ -79,5 +79,27 @@
     "notFound": "メディアが見つかりません",
     "tooLarge": "ファイルサイズが大きすぎます",
     "uploadFailed": "ファイルのアップロードに失敗しました"
+  },
+  "ai": {
+    "disabled": "サーバーでAI作成が設定されていません",
+    "busy": "すでに作成中です。しばらくお待ちください",
+    "requestFailed": "AIプロバイダーがエラーを返しました。もう一度お試しください",
+    "invalidResponse": "AIの回答を読み取れませんでした。もう一度お試しください",
+    "refused": "AIがこのリクエストを拒否しました。別のテーマをお試しください",
+    "timeout": "AIの応答に時間がかかりすぎました。問題数を減らしてください",
+    "truncated": "AIの回答が途中で切れました。問題数を減らしてください",
+    "authFailed": "AIプロバイダーがAPIキーを拒否しました",
+    "rateLimited": "AIプロバイダーがリクエストを制限しています。後でお試しください",
+    "emptyResult": "AIが使用できる問題を返しませんでした。もう一度お試しください",
+    "tooManyQuestions": "このサーバーで要求できる問題数を超えています",
+    "invalidQuestionCount": "問題数は1〜50の間で指定してください",
+    "noQuestionType": "問題の種類を1つ以上選択してください",
+    "invalidTime": "時間は5〜120秒の間で指定してください",
+    "instructionsTooLong": "指示は2000文字以内にしてください",
+    "topicEmpty": "テーマを入力してください",
+    "topicTooLong": "テーマは200文字以内にしてください",
+    "languageEmpty": "言語を入力してください",
+    "noSelection": "問題を1つ以上選択してください",
+    "promptEmpty": "AIに変更させる内容を入力してください"
   }
 }

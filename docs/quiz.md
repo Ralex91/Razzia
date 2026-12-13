@@ -58,6 +58,8 @@ Quiz Options:
   - `media`: Optional media object displayed with the question:
     - `type`: `"image"`, `"video"`, or `"audio"`
     - `url`: URL of the media, either a full `http(s)://` URL or a `/media/...` path for a file uploaded from the editor (stored in `config/media`)
+    - `credit`: Optional author and license of a third-party image, shown under it (set automatically for pictures found by the AI)
+  - `aiGenerated`: Set to `true` on questions written or rewritten by the AI, see [AI question packs](ai.md)
   - `solutions`: Array of correct answer indices (0-based). Use multiple indices for multi-answer questions. Required in `"quiz"` mode, omitted in `"survey"` mode
   - `cooldown`: Time in seconds before answers are revealed (minimum 3)
   - `time`: Time in seconds allowed to answer (5-120)

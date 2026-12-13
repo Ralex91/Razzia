@@ -79,5 +79,27 @@
     "notFound": "Media not found",
     "tooLarge": "File is too large",
     "uploadFailed": "Failed to upload the file"
+  },
+  "ai": {
+    "disabled": "AI generation is not configured on the server",
+    "busy": "A generation is already running, please wait",
+    "requestFailed": "The AI provider returned an error, please try again",
+    "invalidResponse": "The AI returned an unreadable answer, please try again",
+    "refused": "The AI declined this request, try another topic",
+    "timeout": "The AI took too long to answer, try fewer questions",
+    "truncated": "The AI answer was cut off, try fewer questions",
+    "authFailed": "The AI provider rejected the API key",
+    "rateLimited": "The AI provider is rate limiting requests, try again later",
+    "emptyResult": "The AI did not return any usable question, please try again",
+    "tooManyQuestions": "Too many questions requested for this server",
+    "invalidQuestionCount": "Number of questions must be between 1 and 50",
+    "noQuestionType": "Select at least one question type",
+    "invalidTime": "Time must be between 5 and 120 seconds",
+    "instructionsTooLong": "Instructions cannot exceed 2000 characters",
+    "topicEmpty": "Topic cannot be empty",
+    "topicTooLong": "Topic cannot exceed 200 characters",
+    "languageEmpty": "Language cannot be empty",
+    "noSelection": "Select at least one question",
+    "promptEmpty": "Describe what the AI should change"
   }
 }
