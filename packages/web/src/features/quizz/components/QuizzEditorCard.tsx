@@ -1,12 +1,13 @@
 import type { FieldErrors } from "react-hook-form"
 import clsx from "clsx"
-import { CircleAlert, Music, Trash2, Video } from "lucide-react"
+import { Check, CircleAlert, Music, Trash2, Video } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { twMerge } from "tailwind-merge"
 import type { Question, QuestionMedia } from "@razzia/common/types/game"
 import { MEDIA_TYPES, QUESTION_TYPES } from "@razzia/common/constants"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import Tooltip from "@razzia/web/components/Tooltip"
+import AiBadge from "@razzia/web/features/ai/components/AiBadge"
 import { getErrorMessages } from "@razzia/web/features/quizz/utils/errors"
 
 const SlideMedia = ({ media }: { media?: QuestionMedia }) => {
@@ -35,6 +36,9 @@ interface Props {
   canDelete: boolean
   onClick: () => void
   onDelete: () => void
+  /** AI editor selection mode: the card shows a checkbox instead of delete. */
+  isSelecting?: boolean
+  isSelected?: boolean
 }
 
 const QuizzEditorCard = ({
@@ -45,6 +49,8 @@ const QuizzEditorCard = ({
   canDelete,
   onClick,
   onDelete,
+  isSelecting = false,
+  isSelected = false,
 }: Props) => {
   const { t } = useTranslation()
   const errorMessages = getErrorMessages(errors, t)
@@ -56,8 +62,9 @@ const QuizzEditorCard = ({
         clsx(
           "group relative flex h-36 cursor-pointer flex-col justify-between gap-1 rounded-lg border-2 border-accent bg-background px-6 py-2",
           {
-            "border-primary": isActive,
+            "border-primary": isActive && !isSelecting,
             "border-red-500": errorMessages.length > 0,
+            "border-violet-500 bg-violet-500/5": isSelected,
           },
         ),
       )}
@@ -66,6 +73,8 @@ const QuizzEditorCard = ({
         <span className="text-xs font-semibold text-muted-foreground">
           {index + 1}
         </span>
+
+        {question.aiGenerated && <AiBadge compact />}
 
         {errorMessages.length > 0 && (
           <Tooltip
@@ -117,7 +126,25 @@ const QuizzEditorCard = ({
         </div>
       )}
 
-      {canDelete && (
+      {isSelecting && (
+        <span
+          role="checkbox"
+          aria-checked={isSelected}
+          aria-label={t("manager:ai.revise.selectQuestion", {
+            number: index + 1,
+          })}
+          className={clsx(
+            "absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded border-2",
+            isSelected
+              ? "border-violet-500 bg-violet-500 text-white"
+              : "border-accent bg-background",
+          )}
+        >
+          {isSelected && <Check className="size-3.5 stroke-3" />}
+        </span>
+      )}
+
+      {canDelete && !isSelecting && (
         <AlertDialog
           trigger={
             <button

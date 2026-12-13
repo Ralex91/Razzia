@@ -18,6 +18,7 @@ import type {
   QuizzMode,
   QuizzWithId,
 } from "@razzia/common/types/game"
+import type { AiRevision } from "@razzia/common/validators/ai"
 import { QUESTION_TYPES, QUIZZ_MODES } from "@razzia/common/constants"
 import {
   quizzValidator,
@@ -44,6 +45,18 @@ interface QuizzEditorContextType {
   removeQuestion: (_index: number) => void
   reorderQuestions: (_from: number, _to: number) => void
   updateQuestion: (_index: number, _updates: Partial<Question>) => void
+  /** Selection for the AI editor, by question id so it survives reordering. */
+  isSelecting: boolean
+  setSelecting: (_selecting: boolean) => void
+  selectedIndexes: number[]
+  toggleSelected: (_index: number) => void
+  setAllSelected: (_selected: boolean) => void
+  /**
+   * Replaces the questions at `indexes` (the selection the AI revised) by
+   * their revisions. A question without revision is kept, new questions go
+   * after the last selected one.
+   */
+  applyRevisions: (_indexes: number[], _revisions: AiRevision[]) => void
   questionPath: <K extends FieldPath<Question>>(
     _field: K,
   ) => `questions.${number}.${K}`
@@ -81,18 +94,68 @@ export const QuizzEditorProvider = ({
   })
 
   const { control, getValues, setValue, formState } = form
-  const { fields, append, remove, move } = useFieldArray({
+  const { fields, append, remove, move, replace } = useFieldArray({
     control,
     name: "questions",
   })
   const [currentIndex, setCurrentIndex] = useState(0)
   const [removingFrom, setRemovingFrom] = useState<Question[] | null>(null)
+  const [isSelecting, setIsSelecting] = useState(false)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
 
   const questions = useWatch({ control, name: "questions" })
   const gameMode = useWatch({ control, name: "gameMode" })
   const safeIndex = clampIndex(currentIndex, questions.length)
   const currentQuestion = questions[safeIndex]
   const questionIds = fields.map((field) => field.id)
+  const selectedIndexes = questionIds.flatMap((id, index) =>
+    selectedIds.includes(id) ? [index] : [],
+  )
+
+  const setSelecting = (selecting: boolean) => {
+    setIsSelecting(selecting)
+    setSelectedIds([])
+  }
+
+  const toggleSelected = (index: number) => {
+    const id = questionIds[index]
+
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    )
+  }
+
+  const setAllSelected = (selected: boolean) =>
+    setSelectedIds(selected ? questionIds : [])
+
+  const applyRevisions = (indexes: number[], revisions: AiRevision[]) => {
+    const current = getValues("questions")
+    const lastSelected = Math.max(...indexes)
+    const added = revisions
+      .filter((revision) => revision.sourceIndex === null)
+      .map((revision) => revision.question)
+
+    const next = current.flatMap((question, index) => {
+      const position = indexes.indexOf(index)
+
+      if (position === -1) {
+        return [question]
+      }
+
+      const replacements = revisions
+        .filter((revision) => revision.sourceIndex === position)
+        .map((revision) => revision.question)
+      const kept = replacements.length > 0 ? replacements : [question]
+
+      return index === lastSelected ? [...kept, ...added] : kept
+    })
+
+    replace(next)
+    setCurrentIndex(Math.min(...indexes))
+    setSelecting(false)
+  }
 
   const addQuestion = () => {
     const category = questions.at(-1)?.category
@@ -152,6 +215,12 @@ export const QuizzEditorProvider = ({
           reorderQuestions,
           updateQuestion,
           questionPath,
+          isSelecting,
+          setSelecting,
+          selectedIndexes,
+          toggleSelected,
+          setAllSelected,
+          applyRevisions,
         }}
       >
         {children}

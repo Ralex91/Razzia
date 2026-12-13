@@ -79,5 +79,27 @@
     "notFound": "Medya bulunamadı",
     "tooLarge": "Dosya çok büyük",
     "uploadFailed": "Dosya yüklenemedi"
+  },
+  "ai": {
+    "disabled": "Yapay zekâ ile oluşturma sunucuda yapılandırılmamış",
+    "busy": "Zaten bir oluşturma işlemi sürüyor, lütfen bekleyin",
+    "requestFailed": "Yapay zekâ sağlayıcısı bir hata döndürdü, lütfen tekrar deneyin",
+    "invalidResponse": "Yapay zekâ okunamayan bir cevap döndürdü, lütfen tekrar deneyin",
+    "refused": "Yapay zekâ bu isteği reddetti, başka bir konu deneyin",
+    "timeout": "Yapay zekânın cevabı çok uzun sürdü, daha az soru deneyin",
+    "truncated": "Yapay zekânın cevabı yarıda kesildi, daha az soru deneyin",
+    "authFailed": "Yapay zekâ sağlayıcısı API anahtarını reddetti",
+    "rateLimited": "Yapay zekâ sağlayıcısı istekleri sınırlıyor, daha sonra tekrar deneyin",
+    "emptyResult": "Yapay zekâ kullanılabilir bir soru döndürmedi, lütfen tekrar deneyin",
+    "tooManyQuestions": "Bu sunucu için çok fazla soru istendi",
+    "invalidQuestionCount": "Soru sayısı 1 ile 50 arasında olmalıdır",
+    "noQuestionType": "En az bir soru türü seçin",
+    "invalidTime": "Süre 5 ile 120 saniye arasında olmalıdır",
+    "instructionsTooLong": "Talimatlar 2000 karakteri geçemez",
+    "topicEmpty": "Konu boş olamaz",
+    "topicTooLong": "Konu 200 karakteri geçemez",
+    "languageEmpty": "Dil boş olamaz",
+    "noSelection": "En az bir soru seçin",
+    "promptEmpty": "Yapay zekânın neyi değiştirmesi gerektiğini açıklayın"
   }
 }

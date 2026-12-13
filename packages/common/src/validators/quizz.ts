@@ -1,5 +1,6 @@
 import { z } from "zod"
 import {
+  MAX_CREDIT_LENGTH,
   MAX_MEDIA_SIZE,
   MEDIA_TYPES,
   MEDIA_URL_PREFIX,
@@ -22,6 +23,8 @@ export const questionMediaValidator = z.object({
         url.startsWith(MEDIA_URL_PREFIX) || z.url().safeParse(url).success,
       "errors:quizz.invalidMediaUrl",
     ),
+  /** Author and license of a third-party file, shown next to it. */
+  credit: z.string().max(MAX_CREDIT_LENGTH).optional(),
 })
 
 export const mediaUploadValidator = z.object({
@@ -49,6 +52,8 @@ const questionSchema = z.object({
   options: z
     .union([multiOptionsValidator, estimationOptionsValidator])
     .optional(),
+  /** Set on questions written or rewritten by the AI. */
+  aiGenerated: z.boolean().optional(),
 })
 
 const questionValidator = questionSchema.superRefine((question, ctx) => {

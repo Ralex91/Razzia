@@ -79,5 +79,27 @@
     "notFound": "Không tìm thấy media",
     "tooLarge": "Tệp quá lớn",
     "uploadFailed": "Tải tệp lên thất bại"
+  },
+  "ai": {
+    "disabled": "Tính năng tạo bằng AI chưa được cấu hình trên máy chủ",
+    "busy": "Đang có một lượt tạo, vui lòng chờ",
+    "requestFailed": "Nhà cung cấp AI trả về lỗi, vui lòng thử lại",
+    "invalidResponse": "AI trả về câu trả lời không đọc được, vui lòng thử lại",
+    "refused": "AI đã từ chối yêu cầu này, hãy thử chủ đề khác",
+    "timeout": "AI phản hồi quá lâu, hãy thử với ít câu hỏi hơn",
+    "truncated": "Câu trả lời của AI bị cắt ngang, hãy thử với ít câu hỏi hơn",
+    "authFailed": "Nhà cung cấp AI đã từ chối khóa API",
+    "rateLimited": "Nhà cung cấp AI đang giới hạn yêu cầu, hãy thử lại sau",
+    "emptyResult": "AI không trả về câu hỏi nào dùng được, vui lòng thử lại",
+    "tooManyQuestions": "Số câu hỏi yêu cầu vượt quá giới hạn của máy chủ",
+    "invalidQuestionCount": "Số câu hỏi phải từ 1 đến 50",
+    "noQuestionType": "Chọn ít nhất một loại câu hỏi",
+    "invalidTime": "Thời gian phải từ 5 đến 120 giây",
+    "instructionsTooLong": "Hướng dẫn không được vượt quá 2000 ký tự",
+    "topicEmpty": "Chủ đề không được để trống",
+    "topicTooLong": "Chủ đề không được vượt quá 200 ký tự",
+    "languageEmpty": "Ngôn ngữ không được để trống",
+    "noSelection": "Chọn ít nhất một câu hỏi",
+    "promptEmpty": "Mô tả điều AI cần thay đổi"
   }
 }

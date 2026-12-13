@@ -79,5 +79,27 @@
     "notFound": "Archivo no encontrado",
     "tooLarge": "El archivo es demasiado grande",
     "uploadFailed": "No se pudo subir el archivo"
+  },
+  "ai": {
+    "disabled": "La generación con IA no está configurada en el servidor",
+    "busy": "Ya hay una generación en curso, espera por favor",
+    "requestFailed": "El proveedor de IA devolvió un error, inténtalo de nuevo",
+    "invalidResponse": "La IA devolvió una respuesta ilegible, inténtalo de nuevo",
+    "refused": "La IA rechazó esta solicitud, prueba con otro tema",
+    "timeout": "La IA tardó demasiado en responder, prueba con menos preguntas",
+    "truncated": "La respuesta de la IA se cortó, prueba con menos preguntas",
+    "authFailed": "El proveedor de IA rechazó la clave API",
+    "rateLimited": "El proveedor de IA está limitando las solicitudes, inténtalo más tarde",
+    "emptyResult": "La IA no devolvió ninguna pregunta útil, inténtalo de nuevo",
+    "tooManyQuestions": "Demasiadas preguntas solicitadas para este servidor",
+    "invalidQuestionCount": "El número de preguntas debe estar entre 1 y 50",
+    "noQuestionType": "Selecciona al menos un tipo de pregunta",
+    "invalidTime": "El tiempo debe estar entre 5 y 120 segundos",
+    "instructionsTooLong": "Las instrucciones no pueden superar los 2000 caracteres",
+    "topicEmpty": "El tema no puede estar vacío",
+    "topicTooLong": "El tema no puede superar los 200 caracteres",
+    "languageEmpty": "El idioma no puede estar vacío",
+    "noSelection": "Selecciona al menos una pregunta",
+    "promptEmpty": "Describe qué debe cambiar la IA"
   }
 }

@@ -121,6 +121,19 @@ Answers `200 { settings }` with the full settings after the change.
 
 The `autoAdvance` object is nested, so sending it replaces all three of its fields at once.
 
+### AI generation
+
+Only usable when a provider is configured, see [AI question packs](ai.md). Generated content is **not saved**: store it with `POST /api/quizz` or `PATCH /api/quizz/:id`.
+
+| Route                              | Body                                                                                           | Success                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `GET /api/ai/status`               | —                                                                                              | `200 { enabled, provider?, model?, maxQuestions? }`       |
+| `POST /api/ai/generate`            | `{ topic, language, gameMode, questionCount, difficulty, questionTypes, time, instructions? }` | `200 { quizz, dropped }`                                  |
+| `POST /api/ai/revise`              | `{ gameMode, subject, questions, prompt, includeImages? }`                                     | `200 { revisions: [{ sourceIndex, question }], dropped }` |
+| `POST /api/ai/quizz/:id/questions` | `{ questionCount, difficulty, questionTypes, time, instructions? }`                            | `200 { questions, dropped }`                              |
+
+`includeImages` (optional on every route) adds Wikimedia Commons pictures, see [AI question packs](ai.md#pictures). For `/revise`, `sourceIndex` is the index in the sent `questions` of the question a revision replaces, or `null` for an added question. `GET /api/ai/status` also reports `images`. `difficulty` is `easy`, `medium`, `hard` or `mixed`, `questionTypes` a non-empty subset of `single`, `multi`, `estimation`, and `dropped` the number of model questions that failed validation. Errors: `400` validation key or `errors:ai.tooManyQuestions`, `404 errors:quizz.notFound`, `429 errors:ai.busy` / `errors:ai.rateLimited`, `502 errors:ai.*` when the provider fails or answers badly, `503 errors:ai.disabled`, `504 errors:ai.timeout`.
+
 ## Public routes
 
 | Route                   | Success                               | Notes                                       |
