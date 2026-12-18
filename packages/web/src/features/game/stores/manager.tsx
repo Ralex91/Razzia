@@ -9,6 +9,7 @@ interface ManagerState<T> {
   inviteCode: string | null
   settings: GameSettings
   locked: boolean
+  background: string | undefined
   status: Status<T> | null
   players: Player[]
 }
@@ -23,6 +24,7 @@ const initialState: ManagerState<StatusDataMap> = {
   inviteCode: null,
   settings: createDefaultGameSettings(),
   locked: false,
+  background: undefined,
   status: null,
   players: [],
 }

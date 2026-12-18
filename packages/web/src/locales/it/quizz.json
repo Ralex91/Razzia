@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "Aggiungi una risposta...",
   "addQuestion": "Aggiungi domanda",
   "answersCountSuffix": " risposte",
+  "backgroundUrl": "Immagine di sfondo del quiz",
+  "backgroundUrlHint": "Lascia vuoto per usare lo sfondo del tema e poi quello predefinito.",
+  "backgroundUrlPlaceholder": "Inserisci l’URL o il percorso /media/ dell’immagine...",
+  "backgroundImageOnly": "Scegli un file immagine per lo sfondo del quiz.",
   "deleteQuestion": "Elimina domanda",
   "gameMode": {
     "quiz": "Quiz",

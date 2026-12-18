@@ -15,6 +15,7 @@ export interface PlayerManagerOptions {
   io: Server
   gameId: string
   gameMode: QuizzMode
+  background?: string
   getManagerId: () => string
   isStarted: () => boolean
 }
@@ -23,6 +24,7 @@ export class PlayerManager {
   private readonly io: Server
   private readonly gameId: string
   private readonly gameMode: QuizzMode
+  private readonly background?: string
   private readonly getManagerId: () => string
   private readonly isStarted: () => boolean
   private players: Player[] = []
@@ -34,12 +36,14 @@ export class PlayerManager {
     io,
     gameId,
     gameMode,
+    background,
     getManagerId,
     isStarted,
   }: PlayerManagerOptions) {
     this.io = io
     this.gameId = gameId
     this.gameMode = gameMode
+    this.background = background
     this.getManagerId = getManagerId
     this.isStarted = isStarted
   }
@@ -79,6 +83,7 @@ export class PlayerManager {
       gameId: this.gameId,
       username: result.data,
       gameMode: this.gameMode,
+      ...(this.background ? { background: this.background } : {}),
     })
 
     return null

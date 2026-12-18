@@ -41,11 +41,13 @@ export interface ServerToClientEvents {
   [EVENTS.GAME.STATUS]: (_data: {
     name: Status
     data: StatusDataMap[Status]
+    background?: string
   }) => void
   [EVENTS.GAME.SUCCESS_JOIN]: (_data: {
     gameId: string
     username: string
     gameMode: QuizzMode
+    background?: string
   }) => void
   [EVENTS.GAME.TOTAL_PLAYERS]: (_count: number) => void
   [EVENTS.GAME.ERROR_MESSAGE]: (_message: string) => void
@@ -62,7 +64,11 @@ export interface ServerToClientEvents {
   [EVENTS.PLAYER.SUCCESS_RECONNECT]: (_data: {
     gameId: string
     gameMode: QuizzMode
-    status: { name: Status; data: StatusDataMap[Status] }
+    status: {
+      name: Status
+      data: StatusDataMap[Status]
+      background?: string
+    }
     player: { username: string; points: number }
     currentQuestion: GameUpdateQuestion | null
   }) => void
@@ -74,7 +80,11 @@ export interface ServerToClientEvents {
     inviteCode: string
     settings: GameSettings
     locked: boolean
-    status: { name: Status; data: StatusDataMap[Status] }
+    status: {
+      name: Status
+      data: StatusDataMap[Status]
+      background?: string
+    }
     players: Player[]
     currentQuestion: GameUpdateQuestion | null
   }) => void

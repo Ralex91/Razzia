@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "Dodaj odpowiedź...",
   "addQuestion": "Dodaj pytanie",
   "answersCountSuffix": " odpowiedzi",
+  "backgroundUrl": "Obraz tła quizu",
+  "backgroundUrlHint": "Pozostaw puste, aby użyć tła motywu, a następnie domyślnego.",
+  "backgroundUrlPlaceholder": "Wpisz URL obrazu lub ścieżkę /media/...",
+  "backgroundImageOnly": "Wybierz plik graficzny jako tło quizu.",
   "deleteQuestion": "Usuń pytanie",
   "gameMode": {
     "quiz": "Quiz",

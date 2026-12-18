@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "Cevap ekle...",
   "addQuestion": "Soru ekle",
   "answersCountSuffix": " cevap",
+  "backgroundUrl": "Quiz arka plan görseli",
+  "backgroundUrlHint": "Tema arka planını, ardından varsayılan arka planı kullanmak için boş bırakın.",
+  "backgroundUrlPlaceholder": "Görsel URL'si veya /media/ yolu girin...",
+  "backgroundImageOnly": "Quiz arka planı için bir görsel dosyası seçin.",
   "deleteQuestion": "Soruyu sil",
   "gameMode": {
     "quiz": "Test",

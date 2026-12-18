@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "Añadir una respuesta...",
   "addQuestion": "Añadir pregunta",
   "answersCountSuffix": " respuestas",
+  "backgroundUrl": "Imagen de fondo del cuestionario",
+  "backgroundUrlHint": "Déjalo en blanco para usar el fondo del tema y después el fondo predeterminado.",
+  "backgroundUrlPlaceholder": "Introduce la URL o ruta /media/ de la imagen...",
+  "backgroundImageOnly": "Elige un archivo de imagen para el fondo del cuestionario.",
   "deleteQuestion": "Eliminar pregunta",
   "gameMode": {
     "quiz": "Cuestionario",

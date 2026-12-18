@@ -2,6 +2,10 @@
   "addAnswerPlaceholder": "Ajouter une réponse...",
   "addQuestion": "Ajouter une question",
   "answersCountSuffix": " réponses",
+  "backgroundUrl": "Image d’arrière-plan du quiz",
+  "backgroundUrlHint": "Laissez vide pour utiliser l’arrière-plan du thème, puis celui par défaut.",
+  "backgroundUrlPlaceholder": "Entrez l’URL ou le chemin /media/ de l’image...",
+  "backgroundImageOnly": "Choisissez un fichier image pour l’arrière-plan du quiz.",
   "deleteQuestion": "Supprimer la question",
   "gameMode": {
     "quiz": "Quiz",

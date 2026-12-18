@@ -37,6 +37,8 @@ interface Props {
   view: MediaView
   onViewChange: (_view: MediaView) => void
   onUpload: (_files: File[]) => void
+  showFilter?: boolean
+  uploadAccept?: string
 }
 
 const MediaLibraryToolbar = ({
@@ -47,6 +49,8 @@ const MediaLibraryToolbar = ({
   view,
   onViewChange,
   onUpload,
+  showFilter = true,
+  uploadAccept = UPLOAD_ACCEPT,
 }: Props) => {
   const { t } = useTranslation()
 
@@ -76,21 +80,23 @@ const MediaLibraryToolbar = ({
         />
       </div>
 
-      <Select value={filter} onValueChange={handleFilterChange}>
-        <SelectTrigger
-          aria-label={t("quizz:media.filterByType")}
-          className="h-10 w-40"
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {FILTERS.map(({ value, labelKey }) => (
-            <SelectItem key={value} value={value}>
-              {t(labelKey)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      {showFilter && (
+        <Select value={filter} onValueChange={handleFilterChange}>
+          <SelectTrigger
+            aria-label={t("quizz:media.filterByType")}
+            className="h-10 w-40"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {FILTERS.map(({ value, labelKey }) => (
+              <SelectItem key={value} value={value}>
+                {t(labelKey)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
 
       <ToggleGroup
         iconOnly
@@ -109,7 +115,7 @@ const MediaLibraryToolbar = ({
         <input
           type="file"
           multiple
-          accept={UPLOAD_ACCEPT}
+          accept={uploadAccept}
           className="hidden"
           onChange={handleUpload}
         />

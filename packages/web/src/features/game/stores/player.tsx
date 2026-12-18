@@ -15,6 +15,7 @@ interface PlayerState<T> {
   gameMode: QuizzMode
   generatedUsernames: boolean
   joinTicket: string | null
+  background: string | undefined
   player: PlayerInfo | null
   status: Status<T> | null
 }
@@ -34,6 +35,7 @@ const initialState: PlayerState<StatusDataMap> = {
   gameMode: QUIZZ_MODES.QUIZ,
   generatedUsernames: false,
   joinTicket: null,
+  background: undefined,
   player: null,
   status: null,
 }

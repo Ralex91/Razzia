@@ -73,6 +73,16 @@ afterEach(() => {
 })
 
 describe("joining a game", () => {
+  it("sends the quiz background to players when they join", () => {
+    const quizz = createQuizz([createQuestion()])
+    quizz.background = "/media/custom-background.png"
+    const { lastEvent } = setup(quizz)
+
+    expect(lastEvent("alice", EVENTS.GAME.SUCCESS_JOIN)?.data).toMatchObject({
+      background: quizz.background,
+    })
+  })
+
   it("requires a username unless usernames are generated", () => {
     const { game, createSocket } = setup(createQuizz([createQuestion()]), [])
 
