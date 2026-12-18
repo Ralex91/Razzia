@@ -19,7 +19,7 @@ COPY . .
 RUN pnpm build
 
 # ---- RUNNER ----
-FROM cgr.dev/chainguard/wolfi-base@sha256:b703df354bf5476e0acc2480d13de2fd91515d2fb817820ccadc7bc5585917d0 AS runner
+FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runner
 
 RUN sed -i "s/=.*//" /etc/apk/world \
     && apk upgrade --no-cache && apk add --no-cache nginx-mainline nodejs-26 s6 su-exec \
