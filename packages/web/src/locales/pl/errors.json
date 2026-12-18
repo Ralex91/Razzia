@@ -31,6 +31,7 @@
   "manager": {
     "failedToReadConfig": "Nie udało się odczytać konfiguracji gry",
     "invalidPassword": "Nieprawidłowe hasło",
+    "invalidTicket": "Invalid, expired or already used login link",
     "passwordNotConfigured": "Hasło prowadzącego nie zostało skonfigurowane"
   },
   "notFound": {

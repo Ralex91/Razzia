@@ -68,4 +68,7 @@ export const updateGameSettings = ({
 export const managerLogin = (password: string) =>
   unwrap(api.auth.manager.$post({ json: { password } }))
 
+export const managerRedeem = (ticket: string) =>
+  unwrap(api.auth.manager.redeem.$post({ json: { ticket } }))
+
 export const managerLogout = () => unwrap(api.auth.logout.$post())

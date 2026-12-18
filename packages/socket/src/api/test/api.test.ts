@@ -178,6 +178,87 @@ describe("auth", () => {
     })
   })
 
+  it("gives a manager ticket for the right password only", async () => {
+    const wrong = await request("/auth/manager/ticket", {
+      method: "POST",
+      body: { password: "wrong" },
+    })
+
+    expect(wrong.status).toBe(StatusCodes.FORBIDDEN)
+    expect(await json(wrong)).toEqual({
+      error: "errors:manager.invalidPassword",
+    })
+
+    const right = await request("/auth/manager/ticket", {
+      method: "POST",
+      body: { password: "test-password" },
+    })
+
+    const body = await json(right)
+
+    expect(right.status).toBe(StatusCodes.OK)
+    expect(typeof body.ticket).toBe("string")
+    expect(typeof body.expiresAt).toBe("number")
+  })
+
+  it("trades a manager ticket for a manager session once", async () => {
+    const { ticket } = await json<{ ticket: string }>(
+      await request("/auth/manager/ticket", {
+        method: "POST",
+        body: { password: "test-password" },
+      }),
+    )
+
+    const first = await request("/auth/manager/redeem", {
+      method: "POST",
+      token: playerToken,
+      body: { ticket },
+    })
+
+    expect(await json(first)).toMatchObject({
+      clientId: "player",
+      role: SESSION_ROLES.MANAGER,
+    })
+
+    const second = await request("/auth/manager/redeem", {
+      method: "POST",
+      body: { ticket },
+    })
+
+    expect(second.status).toBe(StatusCodes.FORBIDDEN)
+    expect(await json(second)).toEqual({
+      error: "errors:manager.invalidTicket",
+    })
+  })
+
+  it("refuses a session token or a forged ticket as a manager ticket", async () => {
+    const responses = await Promise.all(
+      [managerToken, "not-a-ticket"].map((ticket) =>
+        Promise.resolve(
+          request("/auth/manager/redeem", { method: "POST", body: { ticket } }),
+        ),
+      ),
+    )
+
+    expect(responses.map((response) => response.status)).toEqual([
+      StatusCodes.FORBIDDEN,
+      StatusCodes.FORBIDDEN,
+    ])
+  })
+
+  it("does not accept a manager ticket as a session token", async () => {
+    const { ticket } = await json<{ ticket: string }>(
+      await request("/auth/manager/ticket", {
+        method: "POST",
+        body: { password: "test-password" },
+      }),
+    )
+
+    const response = await request("/quizz", { token: ticket })
+
+    expect(response.status).toBe(StatusCodes.UNAUTHORIZED)
+  })
+
   it("downgrades the session to a player on logout", async () => {
     const response = await request("/auth/logout", {
       method: "POST",

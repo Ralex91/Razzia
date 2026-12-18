@@ -6,6 +6,7 @@ import type { SessionResponse } from "@razzia/common/types/auth"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import {
   managerLoginValidator,
+  managerRedeemValidator,
   sessionRequestValidator,
 } from "@razzia/common/validators/auth"
 import {
@@ -16,8 +17,10 @@ import {
 import { i18nHook } from "@razzia/socket/api/validation"
 import { managerPassword } from "@razzia/socket/env"
 import {
+  mintManagerTicket,
   mintToken,
   newClientId,
+  redeemManagerTicket,
   verifyIgnoringExpiry,
   verifyToken,
 } from "@razzia/socket/services/auth"
@@ -38,6 +41,18 @@ const readRequestToken = async (c: Context): Promise<string | undefined> => {
   return header?.startsWith("Bearer ")
     ? header.slice("Bearer ".length)
     : undefined
+}
+
+const checkManagerPassword = (password: string) => {
+  if (!managerPassword) {
+    return "errors:manager.passwordNotConfigured"
+  }
+
+  if (password !== managerPassword) {
+    return "errors:manager.invalidPassword"
+  }
+
+  return null
 }
 
 const freshPlayerSession = (): Promise<SessionResponse> =>
@@ -79,18 +94,45 @@ const routes = new Hono()
     "/manager",
     zValidator("json", managerLoginValidator, i18nHook),
     async (c) => {
-      const { password } = c.req.valid("json")
+      const error = checkManagerPassword(c.req.valid("json").password)
 
-      if (!managerPassword) {
-        return c.json(
-          { error: "errors:manager.passwordNotConfigured" },
-          StatusCodes.FORBIDDEN,
-        )
+      if (error) {
+        return c.json({ error }, StatusCodes.FORBIDDEN)
       }
 
-      if (password !== managerPassword) {
+      const claims = await readClaims(c)
+
+      return c.json(
+        await mintToken(claims?.sub ?? newClientId(), SESSION_ROLES.MANAGER),
+      )
+    },
+  )
+  // One-time login ticket, asked by an integration
+  // that knows the manager password (from its server, never the browser)
+  .post(
+    "/manager/ticket",
+    zValidator("json", managerLoginValidator, i18nHook),
+    async (c) => {
+      const error = checkManagerPassword(c.req.valid("json").password)
+
+      if (error) {
+        return c.json({ error }, StatusCodes.FORBIDDEN)
+      }
+
+      return c.json(await mintManagerTicket())
+    },
+  )
+  // The browser trades the ticket (from /manager?ticket=…) for a manager
+  // session, once
+  .post(
+    "/manager/redeem",
+    zValidator("json", managerRedeemValidator, i18nHook),
+    async (c) => {
+      try {
+        await redeemManagerTicket(c.req.valid("json").ticket)
+      } catch {
         return c.json(
-          { error: "errors:manager.invalidPassword" },
+          { error: "errors:manager.invalidTicket" },
           StatusCodes.FORBIDDEN,
         )
       }

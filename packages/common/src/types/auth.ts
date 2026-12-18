@@ -23,3 +23,8 @@ export interface JoinTicketClaims {
   iat: number
   exp: number
 }
+
+export interface ManagerTicketResponse {
+  ticket: string
+  expiresAt: number
+}

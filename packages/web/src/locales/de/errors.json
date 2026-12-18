@@ -31,6 +31,7 @@
   "manager": {
     "failedToReadConfig": "Spielkonfiguration konnte nicht gelesen werden",
     "invalidPassword": "Ungültiges Passwort",
+    "invalidTicket": "Invalid, expired or already used login link",
     "passwordNotConfigured": "Manager-Passwort ist nicht konfiguriert"
   },
   "notFound": {

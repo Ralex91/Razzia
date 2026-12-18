@@ -31,6 +31,7 @@
   "manager": {
     "failedToReadConfig": "Không đọc được cấu hình trò chơi",
     "invalidPassword": "Mật khẩu không hợp lệ",
+    "invalidTicket": "Invalid, expired or already used login link",
     "passwordNotConfigured": "Mật khẩu quản trị viên chưa được cấu hình"
   },
   "notFound": {

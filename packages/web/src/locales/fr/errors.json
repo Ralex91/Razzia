@@ -31,6 +31,7 @@
   "manager": {
     "failedToReadConfig": "Impossible de lire la configuration",
     "invalidPassword": "Mot de passe invalide",
+    "invalidTicket": "Lien de connexion invalide, expiré ou déjà utilisé",
     "passwordNotConfigured": "Mot de passe manager non configuré"
   },
   "notFound": {

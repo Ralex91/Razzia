@@ -2,6 +2,7 @@ import { sign, verify } from "hono/jwt"
 import { v7 as uuid } from "uuid"
 import type {
   JoinTicketClaims,
+  ManagerTicketResponse,
   SessionClaims,
   SessionResponse,
   SessionRole,
@@ -9,6 +10,8 @@ import type {
 import { SESSION_ROLES } from "@razzia/common/constants"
 import {
   joinTicketClaimsValidator,
+  MANAGER_TICKET_TYPE,
+  managerTicketClaimsValidator,
   sessionClaimsValidator,
 } from "@razzia/common/validators/auth"
 import { jwtSecret } from "@razzia/socket/env"
@@ -77,4 +80,55 @@ export const verifyJoinTicket = async (
   }
 
   return result.data
+}
+
+// One-time login ticket for the manager. An integration that knows the
+// manager password asks for a ticket from its server, then opens
+// /manager?ticket=… in the browser: the password never goes through the
+// browser nor the address.
+const MANAGER_TICKET_TTL = 60 * 5
+
+// Tickets already used, until they expire (in memory: a restart only
+// invalidates the tickets not used yet)
+const usedManagerTickets = new Map<string, number>()
+
+const forgetExpiredTickets = (now: number) => {
+  for (const [jti, exp] of usedManagerTickets) {
+    if (exp <= now) {
+      usedManagerTickets.delete(jti)
+    }
+  }
+}
+
+export const mintManagerTicket = async (): Promise<ManagerTicketResponse> => {
+  const iat = Math.floor(Date.now() / 1000)
+  const exp = iat + MANAGER_TICKET_TTL
+  const ticket = await sign(
+    { typ: MANAGER_TICKET_TYPE, jti: uuid(), iat, exp },
+    jwtSecret,
+    ALGORITHM,
+  )
+
+  return { ticket, expiresAt: exp }
+}
+
+// Checks the ticket and burns it: a second use is refused
+export const redeemManagerTicket = async (ticket: string): Promise<void> => {
+  const result = managerTicketClaimsValidator.safeParse(
+    await verify(ticket, jwtSecret, ALGORITHM),
+  )
+
+  if (!result.success) {
+    throw new Error("Invalid manager ticket")
+  }
+
+  const now = Math.floor(Date.now() / 1000)
+
+  forgetExpiredTickets(now)
+
+  if (usedManagerTickets.has(result.data.jti)) {
+    throw new Error("Manager ticket already used")
+  }
+
+  usedManagerTickets.set(result.data.jti, result.data.exp)
 }
