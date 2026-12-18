@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query"
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { StatusCodes } from "http-status-codes"
-import { type KeyboardEvent, useState } from "react"
+import { type KeyboardEvent, useEffect, useRef, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { STATUS } from "@razzia/common/types/game/status"
@@ -16,7 +16,9 @@ import { ApiError } from "@razzia/web/lib/api"
 const Username = () => {
   const { inviteCode, generatedUsernames, updatePlayer } = usePlayerStore()
   const navigate = useNavigate()
-  const [username, setUsername] = useState("")
+  const { username: urlUsername } = useSearch({ from: "/(auth)/" })
+  const [username, setUsername] = useState(urlUsername?.trim() ?? "")
+  const hasAutoJoinedRef = useRef(false)
   const { t } = useTranslation()
 
   const { mutate: join, isPending } = useMutation({
@@ -58,6 +60,23 @@ const Username = () => {
     })
   }
 
+  // Username from the join link (?pin=…&username=…): join once automatically.
+  // If it is refused (taken, too long…), the field stays prefilled and editable.
+  useEffect(() => {
+    if (!inviteCode || generatedUsernames || hasAutoJoinedRef.current) {
+      return
+    }
+
+    const name = urlUsername?.trim()
+
+    if (!name) {
+      return
+    }
+
+    hasAutoJoinedRef.current = true
+    join({ inviteCode, username: name })
+  }, [inviteCode, generatedUsernames, urlUsername, join])
+
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Enter") {
       handleLogin()
@@ -81,6 +100,7 @@ const Username = () => {
     <Card>
       <Input
         className="text-center"
+        value={username}
         onChange={(e) => setUsername(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("game:usernamePlaceholder")}

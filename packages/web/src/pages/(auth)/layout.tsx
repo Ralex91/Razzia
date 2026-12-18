@@ -5,6 +5,7 @@ import LanguageSwitcher from "@razzia/web/components/LanguageSwitcher"
 
 const searchSchema = z.object({
   pin: z.coerce.string().optional(),
+  username: z.coerce.string().optional(),
 })
 
 const AuthLayout = () => (
