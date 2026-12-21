@@ -1,4 +1,6 @@
 import type {
+  AI_DIFFICULTIES,
+  AI_PROVIDERS,
   ACCEPTED_MEDIA_TYPES,
   ESTIMATION_INPUT_MODES,
   MEDIA_TYPES,
@@ -52,6 +54,7 @@ export type QuestionMediaType =
 export interface QuestionMedia {
   type?: QuestionMediaType
   url: string
+  credit?: string
 }
 
 export type UploadedMediaType =
@@ -76,6 +79,7 @@ export interface Question {
   maxPoints?: number
   penalty?: number
   options?: QuestionOptions
+  aiGenerated?: boolean
 }
 
 export interface Quizz {
@@ -89,6 +93,8 @@ export type QuizzWithId = Quizz & { id: string }
 export interface QuizzMeta {
   id: string
   subject: string
+  /** True when at least one question was written by the AI. */
+  aiGenerated: boolean
 }
 
 export interface AutoAdvanceSettings {
@@ -141,3 +147,19 @@ export interface GameResultMeta {
   date: string
   playerCount: number
 }
+
+export type AiProvider = (typeof AI_PROVIDERS)[keyof typeof AI_PROVIDERS]
+
+export type AiDifficulty =
+  (typeof AI_DIFFICULTIES)[keyof typeof AI_DIFFICULTIES]
+
+export type AiStatus =
+  | { enabled: false }
+  | {
+      enabled: true
+      provider: AiProvider
+      model: string
+      maxQuestions: number
+      /** Whether the AI can illustrate questions with pictures. */
+      images: boolean
+    }

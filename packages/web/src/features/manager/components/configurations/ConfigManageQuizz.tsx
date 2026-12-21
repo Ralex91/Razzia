@@ -1,13 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
-import { Download, SquarePen, Trash2, Upload } from "lucide-react"
-import { type ChangeEvent, useRef } from "react"
+import { Download, Sparkles, SquarePen, Trash2, Upload } from "lucide-react"
+import { type ChangeEvent, useRef, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import type { QuizzValidated } from "@razzia/common/validators/quizz"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import Button from "@razzia/web/components/Button"
 import { SkeletonRows } from "@razzia/web/components/Skeleton"
+import AiBadge from "@razzia/web/features/ai/components/AiBadge"
+import AiExtendDialog from "@razzia/web/features/ai/components/AiExtendDialog"
+import AiGenerateDialog from "@razzia/web/features/ai/components/AiGenerateDialog"
+import { aiStatusQuery } from "@razzia/web/features/ai/queries"
 import {
   createQuizz,
   deleteQuizz,
@@ -32,6 +36,12 @@ const downloadJson = (data: unknown, filename: string) => {
 
 const ConfigManageQuizz = () => {
   const { data, isPending } = useQuery(quizzListQuery())
+  const { data: aiStatus } = useQuery(aiStatusQuery())
+  const [isGenerateOpen, setGenerateOpen] = useState(false)
+  const [extendTarget, setExtendTarget] = useState<{
+    id: string
+    subject: string
+  } | null>(null)
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -108,6 +118,15 @@ const ConfigManageQuizz = () => {
         >
           {t("manager:quizz.create")}
         </Button>
+        {aiStatus?.enabled && (
+          <Button
+            className="aspect-square bg-accent px-3 text-accent-foreground"
+            onClick={() => setGenerateOpen(true)}
+            title={t("manager:ai.generateTitle")}
+          >
+            <Sparkles className="size-4" />
+          </Button>
+        )}
         <Button
           className="aspect-square bg-accent px-3 text-accent-foreground"
           onClick={() => fileInputRef.current?.click()}
@@ -131,7 +150,10 @@ const ConfigManageQuizz = () => {
             key={q.id}
             className="flex h-12 w-full items-center justify-between rounded-md border-2 border-accent p-3 pr-1.5"
           >
-            <p className="truncate font-medium text-foreground">{q.subject}</p>
+            <p className="min-w-0 truncate font-medium text-foreground">
+              {q.subject}
+            </p>
+            {q.aiGenerated && <AiBadge className="mr-auto ml-2" />}
             <div className="flex gap-0.5">
               <button
                 className="rounded-sm p-2 text-accent-foreground hover:bg-accent-foreground/10"
@@ -145,6 +167,16 @@ const ConfigManageQuizz = () => {
               >
                 <SquarePen className="size-4" />
               </button>
+
+              {aiStatus?.enabled && (
+                <button
+                  className="rounded-sm p-2 text-accent-foreground hover:bg-accent-foreground/10"
+                  title={t("manager:ai.extendTitle")}
+                  onClick={() => setExtendTarget(q)}
+                >
+                  <Sparkles className="size-4" />
+                </button>
+              )}
 
               <button
                 className="rounded-sm p-2 text-accent-foreground hover:bg-accent-foreground/10"
@@ -179,6 +211,27 @@ const ConfigManageQuizz = () => {
           </p>
         )}
       </div>
+
+      {aiStatus?.enabled && (
+        <AiGenerateDialog
+          open={isGenerateOpen}
+          onOpenChange={setGenerateOpen}
+          maxQuestions={aiStatus.maxQuestions}
+          imagesAvailable={aiStatus.images}
+        />
+      )}
+
+      {aiStatus?.enabled && extendTarget && (
+        <AiExtendDialog
+          key={extendTarget.id}
+          quizzId={extendTarget.id}
+          subject={extendTarget.subject}
+          open
+          onOpenChange={(open) => !open && setExtendTarget(null)}
+          maxQuestions={aiStatus.maxQuestions}
+          imagesAvailable={aiStatus.images}
+        />
+      )}
     </div>
   )
 }

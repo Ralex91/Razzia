@@ -95,6 +95,8 @@ export const MEDIA_URL_PREFIX = "/media/"
 
 export const MAX_MEDIA_SIZE = 100 * 1024 * 1024
 
+export const MAX_CREDIT_LENGTH = 300
+
 export const ACCEPTED_MEDIA_TYPES = {
   "image/png": { ext: ".png", type: MEDIA_TYPES.IMAGE },
   "image/jpeg": { ext: ".jpg", type: MEDIA_TYPES.IMAGE },
@@ -148,4 +150,27 @@ export const EXAMPLE_QUIZZ = {
       time: 20,
     },
   ],
+} as const
+
+export const AI_PROVIDERS = {
+  ANTHROPIC: "anthropic",
+  OPENAI: "openai",
+} as const
+
+export const AI_DIFFICULTIES = {
+  EASY: "easy",
+  MEDIUM: "medium",
+  HARD: "hard",
+  MIXED: "mixed",
+} as const
+
+export const AI_LIMITS = {
+  MIN_QUESTIONS: 1,
+  MAX_QUESTIONS: 50,
+  TOPIC_MAX_LENGTH: 200,
+  LANGUAGE_MAX_LENGTH: 50,
+  INSTRUCTIONS_MAX_LENGTH: 2000,
+  MIN_TIME: 5,
+  MAX_TIME: 120,
+  PROMPT_MAX_LENGTH: 2000,
 } as const

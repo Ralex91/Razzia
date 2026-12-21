@@ -10,6 +10,8 @@ export default defineConfig({
   },
   output: {
     file: "dist/index.cjs",
+    // Inline dynamic imports (from the Anthropic SDK) into the single file.
+    codeSplitting: false,
     format: "cjs",
     minify: true,
     sourcemap: true,

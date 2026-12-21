@@ -4,6 +4,7 @@ This folder covers the basic setup (config, quizzes, branding) as well as more a
 
 - [Configuration](configuration.md): environment variables and the `config` folder.
 - [Quiz](quiz.md): creating and structuring quizzes via `config/quizz/*.json`.
+- [AI question packs](ai.md): generating quizzes with Claude, Open WebUI, Ollama or any OpenAI-compatible API.
 - [Branding](branding.md): optional custom theming via `config/branding/`.
 - [Reverse Proxy](reverse-proxy.md): running Razzia behind Traefik, Nginx, Caddy, or another reverse proxy.
 - [WebSocket Protocol](websocket-protocol.md): the player-facing event protocol, for building custom clients (e.g. a physical buzzer).

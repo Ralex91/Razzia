@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next"
 import { STATUS } from "@razzia/common/types/game/status"
 import Button from "@razzia/web/components/Button"
 import Skeleton, { SkeletonRows } from "@razzia/web/components/Skeleton"
+import AiBadge from "@razzia/web/features/ai/components/AiBadge"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { createStatus } from "@razzia/web/features/game/utils/createStatus"
 import {
@@ -88,9 +89,10 @@ const ConfigSelectQuizz = () => {
             className="flex h-12 w-full items-center justify-between rounded-md border-2 border-accent p-3"
             onClick={handleSelect(quizz.id)}
           >
-            <p className="truncate font-medium text-foreground">
+            <p className="min-w-0 truncate font-medium text-foreground">
               {quizz.subject}
             </p>
+            {quizz.aiGenerated && <AiBadge className="mr-auto ml-2" />}
 
             <div
               className={clsx(
